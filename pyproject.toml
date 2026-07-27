@@ -1,0 +1,36 @@
+[project]
+name = "visioncount-ai"
+version = "0.1.0a1"
+description = "Universal AI-powered IP camera discovery and analytics platform."
+readme = "README.md"
+requires-python = ">=3.14"
+license = { text = "MIT" }
+
+authors = [
+    { name = "Gerardo Rodriguez" }
+]
+
+dependencies = [
+    "typer>=0.16.0",
+    "rich>=14.0.0",
+]
+
+[project.scripts]
+visioncount = "visioncount.cli.main:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+[tool.hatch.build.targets.wheel]
+packages = ["src/visioncount"]
